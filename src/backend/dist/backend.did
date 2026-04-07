@@ -1,0 +1,86 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserId = principal;
+type UpdateListingArgs = 
+ record {
+   description: text;
+   id: ListingId;
+   price: opt text;
+   title: text;
+ };
+type Timestamp = int;
+type ListingId = nat;
+type Listing = 
+ record {
+   createdAt: Timestamp;
+   description: text;
+   id: ListingId;
+   price: opt text;
+   sourceUrl: opt text;
+   title: text;
+   userId: UserId;
+ };
+type ImageId = nat;
+type Image = 
+ record {
+   altText: text;
+   "blob": ExternalBlob;
+   id: ImageId;
+   listingId: ListingId;
+   order: nat;
+ };
+type ExternalBlob = blob;
+type CreateListingArgs = 
+ record {
+   description: text;
+   price: opt text;
+   sourceUrl: opt text;
+   title: text;
+ };
+type AddImageArgs = 
+ record {
+   altText: text;
+   "blob": ExternalBlob;
+   listingId: ListingId;
+   order: nat;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  addImage: (args: AddImageArgs) -> (Image);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  createListing: (args: CreateListingArgs) -> (Listing);
+  deleteListing: (id: ListingId) -> ();
+  getCallerUserRole: () -> (UserRole) query;
+  getListing: (id: ListingId) -> (opt Listing) query;
+  isCallerAdmin: () -> (bool) query;
+  listImages: (listingId: ListingId) -> (vec Image) query;
+  listListings: () -> (vec Listing) query;
+  removeImage: (imageId: ImageId) -> ();
+  updateListing: (args: UpdateListingArgs) -> (Listing);
+}

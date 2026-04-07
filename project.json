@@ -1,0 +1,25 @@
+{
+  "overview": "Copie Past-e is a marketplace listing archive and reuse platform. Users create and store listings with images, then instantly copy-paste them to recreate posts anywhere in seconds. Features a cinematic retro-futuristic 1980s time-travel aesthetic with neon accents.",
+  "features": [
+    "Internet Identity authentication with protected routes",
+    "Dashboard timeline showing all saved listings as cards",
+    "Manual listing creation with image uploads and cinematic animations",
+    "Lightning strike + spinning clock + car acceleration import animation",
+    "Listing detail page with editable fields and image gallery",
+    "Copy Title, Copy Description, Copy Full Post clipboard buttons",
+    "Image gallery with carousel, thumbnails, and individual download",
+    "Dark mode with neon electric blue and yellow retro-futuristic theme"
+  ],
+  "category": "productivity",
+  "tags": [
+    "listings",
+    "copy-paste",
+    "archive",
+    "marketplace",
+    "productivity",
+    "clipboard",
+    "retro",
+    "dark-mode"
+  ],
+  "last_updated": "2026-04-07T19:39:02.728Z"
+}

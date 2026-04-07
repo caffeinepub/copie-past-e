@@ -1,0 +1,57 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type ExternalBlob__246066408 = Blob;
+type ImageId__216201135 = Nat;
+type Image__340455961 =
+  {
+    altText : Text;
+    blob : ExternalBlob__246066408;
+    id : ImageId__216201135;
+    listingId : ListingId__58075594;
+    order : Nat
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type ListingId__58075594 = Nat;
+type Listing__798123527 =
+  {
+    createdAt : Timestamp__301639476;
+    description : Text;
+    id : ListingId__58075594;
+    price : ?Text;
+    sourceUrl : ?Text;
+    title : Text;
+    userId : UserId__158757552
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserRole__1054455867 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable imageCounter : {var value : Nat};
+  stable images :
+    {
+      var root : Node__46230540<ImageId__216201135, Image__340455961>;
+      var size : Nat__490723111
+    };
+  stable listingCounter : {var value : Nat};
+  stable listings :
+    {
+      var root : Node__46230540<ListingId__58075594, Listing__798123527>;
+      var size : Nat__490723111
+    }
+};
